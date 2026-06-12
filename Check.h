@@ -1,15 +1,15 @@
-#pragma once
+п»ї#pragma once
 #ifndef CHECK_H
 #define CHECK_H
 
 #include <string>
 
-class Check { //для безопасного ввода данных
+class Check { //РґР»СЏ Р±РµР·РѕРїР°СЃРЅРѕРіРѕ РІРІРѕРґР° РґР°РЅРЅС‹С…
 public:
-    static bool isInteger(const std::string& s); //является ли строка целым числом
-    static int readInt(const std::string& msg); //целое ли число с клавиатуры
-    static int readIntRange(const std::string& msg, int minValue, int maxValue); //число в заданном диапазоне
-    static std::string readString(const std::string& msg); //непустая строка
+    static bool isInteger(const std::string& s); //СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЃС‚СЂРѕРєР° С†РµР»С‹Рј С‡РёСЃР»РѕРј
+    static int readInt(const std::string& msg); //С†РµР»РѕРµ Р»Рё С‡РёСЃР»Рѕ СЃ РєР»Р°РІРёР°С‚СѓСЂС‹
+    static int readIntRange(const std::string& msg, int minValue, int maxValue); //С‡РёСЃР»Рѕ РІ Р·Р°РґР°РЅРЅРѕРј РґРёР°РїР°Р·РѕРЅРµ
+    static std::string readString(const std::string& msg); //РЅРµРїСѓСЃС‚Р°СЏ СЃС‚СЂРѕРєР°
 };
 
 #endif

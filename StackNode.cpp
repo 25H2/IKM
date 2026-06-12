@@ -1,18 +1,18 @@
-#include "StackNode.h"
+ï»¿#include "StackNode.h"
 
-StackNode::StackNode(const std::string& data) { //êîíñòðóêòîð óçëà ñòåêà
-    this->data = data; //ñîõðàíÿåò çíà÷åíèå data
-    next = nullptr; //äåëàåò ñëåäóþùèé óçåë ïóñòûì
+StackNode::StackNode(const std::string& data) { //ÐºÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ ÑƒÐ·Ð»Ð° ÑÑ‚ÐµÐºÐ°
+    this->data = data; //ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÐµÑ‚ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ data
+    next = nullptr; //Ð´ÐµÐ»Ð°ÐµÑ‚ ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹ ÑƒÐ·ÐµÐ» Ð¿ÑƒÑÑ‚Ñ‹Ð¼
 }
-std::string StackNode::GetData() const { //âîçâðàùàåò çíà÷åíèå, êîòîðîå õðàíèòñÿ â óçëå
+std::string StackNode::GetData() const { //Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÑ‚ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ, ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ðµ Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑÑ Ð² ÑƒÐ·Ð»Ðµ
     return data;
 }
-StackNode* StackNode::GetNext() const { //âîçâðàùàåò óêàçàòåëü íà ñëåäóþùèé óçåë
+StackNode* StackNode::GetNext() const { //Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÑ‚ ÑƒÐºÐ°Ð·Ð°Ñ‚ÐµÐ»ÑŒ Ð½Ð° ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹ ÑƒÐ·ÐµÐ»
     return next;
 }
-void StackNode::SetData(const std::string& data) { //èçìåíÿåò çíà÷åíèå óçëà
+void StackNode::SetData(const std::string& data) { //Ð¸Ð·Ð¼ÐµÐ½ÑÐµÑ‚ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ ÑƒÐ·Ð»Ð°
     this->data = data;
 }
-void StackNode::SetNext(StackNode* next) { //èçìåíÿåò óêàçàòåëü íà ñëåäóþùèé óçåë
+void StackNode::SetNext(StackNode* next) { //Ð¸Ð·Ð¼ÐµÐ½ÑÐµÑ‚ ÑƒÐºÐ°Ð·Ð°Ñ‚ÐµÐ»ÑŒ Ð½Ð° ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹ ÑƒÐ·ÐµÐ»
     this->next = next;
 }

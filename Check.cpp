@@ -1,9 +1,9 @@
-#include <iostream>
+п»ї#include <iostream>
 #include <string>
 #include <cctype>
 #include "Check.h"
 
-bool Check::isInteger(const std::string& s) { //является ли строка целым числом
+bool Check::isInteger(const std::string& s) { //СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЃС‚СЂРѕРєР° С†РµР»С‹Рј С‡РёСЃР»РѕРј
     if (s.empty()) {
         return false;
     }
@@ -18,7 +18,7 @@ bool Check::isInteger(const std::string& s) { //является ли строка целым числом
     return true;
 }
 
-int Check::readInt(const std::string& msg) { //целое число. если не число - ввод повторяется
+int Check::readInt(const std::string& msg) { //С†РµР»РѕРµ С‡РёСЃР»Рѕ. РµСЃР»Рё РЅРµ С‡РёСЃР»Рѕ - РІРІРѕРґ РїРѕРІС‚РѕСЂСЏРµС‚СЃСЏ
     while (true) {
         std::string s;
         std::cout << msg;
@@ -26,21 +26,21 @@ int Check::readInt(const std::string& msg) { //целое число. если не число - ввод
         if (isInteger(s)) {
             return std::stoi(s);
         }
-        std::cout << "Ошибка! Введите целое число\n";
+        std::cout << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ\n";
     }
 }
 
-int Check::readIntRange(const std::string& msg, int minValue, int maxValue) { //число в диапазоне от minValue до maxValue
+int Check::readIntRange(const std::string& msg, int minValue, int maxValue) { //С‡РёСЃР»Рѕ РІ РґРёР°РїР°Р·РѕРЅРµ РѕС‚ minValue РґРѕ maxValue
     while (true) {
         int x = readInt(msg);
         if (x >= minValue && x <= maxValue) {
             return x;
         }
-        std::cout << "Ошибка! Введите число от " << minValue << " до " << maxValue << "\n";
+        std::cout << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ С‡РёСЃР»Рѕ РѕС‚ " << minValue << " РґРѕ " << maxValue << "\n";
     }
 }
 
-std::string Check::readString(const std::string& msg) { //непустая строка
+std::string Check::readString(const std::string& msg) { //РЅРµРїСѓСЃС‚Р°СЏ СЃС‚СЂРѕРєР°
     while (true) {
         std::string s;
         std::cout << msg;
@@ -48,6 +48,6 @@ std::string Check::readString(const std::string& msg) { //непустая строка
         if (!s.empty()) {
             return s;
         }
-        std::cout << "Ошибка! Строка не должна быть пустой\n";
+        std::cout << "РћС€РёР±РєР°! РЎС‚СЂРѕРєР° РЅРµ РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РїСѓСЃС‚РѕР№\n";
     }
 }

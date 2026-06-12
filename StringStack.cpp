@@ -1,22 +1,22 @@
-#include "StringStack.h"
+п»ї#include "StringStack.h"
 #include "AppException.h"
 
-StringStack::StringStack() { //конструктор создает пустой стек
-    topNode = nullptr; //верхнего элемента нет
-    count = 0; //размер равен 0
+StringStack::StringStack() { //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃРѕР·РґР°РµС‚ РїСѓСЃС‚РѕР№ СЃС‚РµРє
+    topNode = nullptr; //РІРµСЂС…РЅРµРіРѕ СЌР»РµРјРµРЅС‚Р° РЅРµС‚
+    count = 0; //СЂР°Р·РјРµСЂ СЂР°РІРµРЅ 0
 }
-StringStack::~StringStack() { //деструктор вызывается при уничтожении объекта
-    clear(); //очищает стек, чтобы не было утечек памяти
+StringStack::~StringStack() { //РґРµСЃС‚СЂСѓРєС‚РѕСЂ РІС‹Р·С‹РІР°РµС‚СЃСЏ РїСЂРё СѓРЅРёС‡С‚РѕР¶РµРЅРёРё РѕР±СЉРµРєС‚Р°
+    clear(); //РѕС‡РёС‰Р°РµС‚ СЃС‚РµРє, С‡С‚РѕР±С‹ РЅРµ Р±С‹Р»Рѕ СѓС‚РµС‡РµРє РїР°РјСЏС‚Рё
 }
-void StringStack::push(const std::string& data) { //добавление нового элемента на вершину стека
+void StringStack::push(const std::string& data) { //РґРѕР±Р°РІР»РµРЅРёРµ РЅРѕРІРѕРіРѕ СЌР»РµРјРµРЅС‚Р° РЅР° РІРµСЂС€РёРЅСѓ СЃС‚РµРєР°
     StackNode* p = new StackNode(data);
     p->SetNext(topNode);
     topNode = p;
     count++;
 }
-std::string StringStack::pop() { //достать верхний элемент из стека
-    if (isEmpty()) { //если стек пустой, выбрасывается исключение
-        throw AppException("Попытка достать элемент из пустого стека");
+std::string StringStack::pop() { //РґРѕСЃС‚Р°С‚СЊ РІРµСЂС…РЅРёР№ СЌР»РµРјРµРЅС‚ РёР· СЃС‚РµРєР°
+    if (isEmpty()) { //РµСЃР»Рё СЃС‚РµРє РїСѓСЃС‚РѕР№, РІС‹Р±СЂР°СЃС‹РІР°РµС‚СЃСЏ РёСЃРєР»СЋС‡РµРЅРёРµ
+        throw AppException("РџРѕРїС‹С‚РєР° РґРѕСЃС‚Р°С‚СЊ СЌР»РµРјРµРЅС‚ РёР· РїСѓСЃС‚РѕРіРѕ СЃС‚РµРєР°");
     }
     StackNode* p = topNode;
     std::string data = p->GetData();
@@ -25,19 +25,19 @@ std::string StringStack::pop() { //достать верхний элемент из стека
     count--;
     return data;
 }
-std::string StringStack::top() const { //возвращает верхний элемент стека, но не удаляет его
-    if (isEmpty()) { //если стек пустой, выбрасывается исключение
-        throw AppException("Попытка посмотреть элемент в пустом стеке");
+std::string StringStack::top() const { //РІРѕР·РІСЂР°С‰Р°РµС‚ РІРµСЂС…РЅРёР№ СЌР»РµРјРµРЅС‚ СЃС‚РµРєР°, РЅРѕ РЅРµ СѓРґР°Р»СЏРµС‚ РµРіРѕ
+    if (isEmpty()) { //РµСЃР»Рё СЃС‚РµРє РїСѓСЃС‚РѕР№, РІС‹Р±СЂР°СЃС‹РІР°РµС‚СЃСЏ РёСЃРєР»СЋС‡РµРЅРёРµ
+        throw AppException("РџРѕРїС‹С‚РєР° РїРѕСЃРјРѕС‚СЂРµС‚СЊ СЌР»РµРјРµРЅС‚ РІ РїСѓСЃС‚РѕРј СЃС‚РµРєРµ");
     }
     return topNode->GetData();
 }
-bool StringStack::isEmpty() const { //проверка, пустой ли стек
+bool StringStack::isEmpty() const { //РїСЂРѕРІРµСЂРєР°, РїСѓСЃС‚РѕР№ Р»Рё СЃС‚РµРє
     return topNode == nullptr;
 }
-int StringStack::size() const { //возвращает количество элементов в стеке
+int StringStack::size() const { //РІРѕР·РІСЂР°С‰Р°РµС‚ РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РІ СЃС‚РµРєРµ
     return count;
 }
-void StringStack::clear() { //удаление всех элементов стека; вызывается в деструкторе
+void StringStack::clear() { //СѓРґР°Р»РµРЅРёРµ РІСЃРµС… СЌР»РµРјРµРЅС‚РѕРІ СЃС‚РµРєР°; РІС‹Р·С‹РІР°РµС‚СЃСЏ РІ РґРµСЃС‚СЂСѓРєС‚РѕСЂРµ
     while (!isEmpty()) {
         pop();
     }

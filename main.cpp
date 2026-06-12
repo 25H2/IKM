@@ -1,4 +1,4 @@
-#include <iostream>
+п»ї#include <iostream>
 #include <clocale>
 #include <windows.h>
 #include <cstdlib>
@@ -6,17 +6,17 @@
 #include "tasks.h"
 #include "Check.h"
 
-int main() { //главная функция программы
+int main() { //РіР»Р°РІРЅР°СЏ С„СѓРЅРєС†РёСЏ РїСЂРѕРіСЂР°РјРјС‹
     setlocale(LC_ALL, "Russian");
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
     while (true) {
-        std::cout << "Индивидуальный проект\n";
-        std::cout << "Динамические структуры данных\n";
-        std::cout << "1 - Задача ИКМ (Абстрактная вычислительная машина)\n";
-        std::cout << "0 - Выход\n";
-        int choice = Check::readIntRange("Ваш выбор: ", 0, 1);
+        std::cout << "РРЅРґРёРІРёРґСѓР°Р»СЊРЅС‹Р№ РїСЂРѕРµРєС‚\n";
+        std::cout << "Р”РёРЅР°РјРёС‡РµСЃРєРёРµ СЃС‚СЂСѓРєС‚СѓСЂС‹ РґР°РЅРЅС‹С…\n";
+        std::cout << "1 - Р—Р°РґР°С‡Р° РРљРњ (РђР±СЃС‚СЂР°РєС‚РЅР°СЏ РІС‹С‡РёСЃР»РёС‚РµР»СЊРЅР°СЏ РјР°С€РёРЅР°)\n";
+        std::cout << "0 - Р’С‹С…РѕРґ\n";
+        int choice = Check::readIntRange("Р’Р°С€ РІС‹Р±РѕСЂ: ", 0, 1);
         if (choice == 0) {
             break;
         }
@@ -24,6 +24,6 @@ int main() { //главная функция программы
             task4();
         }
     }
-    std::cout << "Программа завершена.\n";
+    std::cout << "РџСЂРѕРіСЂР°РјРјР° Р·Р°РІРµСЂС€РµРЅР°.\n";
     return 0;
 }

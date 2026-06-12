@@ -1,19 +1,19 @@
-#pragma once
+п»ї#pragma once
 #ifndef STACK_NODE_H
 #define STACK_NODE_H
 
 #include <string>
 
-class StackNode { //класс описывает один узел стека
+class StackNode { //РєР»Р°СЃСЃ РѕРїРёСЃС‹РІР°РµС‚ РѕРґРёРЅ СѓР·РµР» СЃС‚РµРєР°
 private:
-    std::string data; //значение узла
-    StackNode* next; //указатель на следующий узел
+    std::string data; //Р·РЅР°С‡РµРЅРёРµ СѓР·Р»Р°
+    StackNode* next; //СѓРєР°Р·Р°С‚РµР»СЊ РЅР° СЃР»РµРґСѓСЋС‰РёР№ СѓР·РµР»
 public:
-    StackNode(const std::string& data); //создание узла с заданным значением
-    std::string GetData() const; //значение узла
-    StackNode* GetNext() const; //указатель на следующий узел
-    void SetData(const std::string& data); //изменение значения узла
-    void SetNext(StackNode* next); //изменение указателя на следующий узел
+    StackNode(const std::string& data); //СЃРѕР·РґР°РЅРёРµ СѓР·Р»Р° СЃ Р·Р°РґР°РЅРЅС‹Рј Р·РЅР°С‡РµРЅРёРµРј
+    std::string GetData() const; //Р·РЅР°С‡РµРЅРёРµ СѓР·Р»Р°
+    StackNode* GetNext() const; //СѓРєР°Р·Р°С‚РµР»СЊ РЅР° СЃР»РµРґСѓСЋС‰РёР№ СѓР·РµР»
+    void SetData(const std::string& data); //РёР·РјРµРЅРµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ СѓР·Р»Р°
+    void SetNext(StackNode* next); //РёР·РјРµРЅРµРЅРёРµ СѓРєР°Р·Р°С‚РµР»СЏ РЅР° СЃР»РµРґСѓСЋС‰РёР№ СѓР·РµР»
 };
 
 #endif

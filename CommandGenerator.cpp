@@ -1,20 +1,20 @@
-#include <iostream>
+п»ї#include <iostream>
 #include <string>
 #include <cctype>
 #include "CommandGenerator.h"
 #include "StringStack.h"
 #include "AppException.h"
 
-CommandGenerator::CommandGenerator() { //конструктор класса
-    tempCount = 1; //временные переменные начинаются с T1
+CommandGenerator::CommandGenerator() { //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєР»Р°СЃСЃР°
+    tempCount = 1; //РІСЂРµРјРµРЅРЅС‹Рµ РїРµСЂРµРјРµРЅРЅС‹Рµ РЅР°С‡РёРЅР°СЋС‚СЃСЏ СЃ T1
 }
-bool CommandGenerator::isLetter(char c) const { //проверяет, является ли символ буквой
-    return std::isalpha(static_cast<unsigned char>(c)); //операнды в задании являются однобуквенными
+bool CommandGenerator::isLetter(char c) const { //РїСЂРѕРІРµСЂСЏРµС‚, СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЃРёРјРІРѕР» Р±СѓРєРІРѕР№
+    return std::isalpha(static_cast<unsigned char>(c)); //РѕРїРµСЂР°РЅРґС‹ РІ Р·Р°РґР°РЅРёРё СЏРІР»СЏСЋС‚СЃСЏ РѕРґРЅРѕР±СѓРєРІРµРЅРЅС‹РјРё
 }
-bool CommandGenerator::isOperation(char c) const { //является ли символ одной из допустимых операций
+bool CommandGenerator::isOperation(char c) const { //СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЃРёРјРІРѕР» РѕРґРЅРѕР№ РёР· РґРѕРїСѓСЃС‚РёРјС‹С… РѕРїРµСЂР°С†РёР№
     return c == '+' || c == '-' || c == '*' || c == '/';
 }
-bool CommandGenerator::isTemp(const std::string& s) const { //проверяет, является ли строка временной переменной; Временные переменные имеют вид T1, T2, T3 и т.д.
+bool CommandGenerator::isTemp(const std::string& s) const { //РїСЂРѕРІРµСЂСЏРµС‚, СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЃС‚СЂРѕРєР° РІСЂРµРјРµРЅРЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№; Р’СЂРµРјРµРЅРЅС‹Рµ РїРµСЂРµРјРµРЅРЅС‹Рµ РёРјРµСЋС‚ РІРёРґ T1, T2, T3 Рё С‚.Рґ.
     if (s.size() < 2) {
         return false;
     }
@@ -28,7 +28,7 @@ bool CommandGenerator::isTemp(const std::string& s) const { //проверяет, являетс
     }
     return true;
 }
-int CommandGenerator::countOperations(const std::string& s) const { //считает количество операций в выражении, чтобы понять, какая операция последняя
+int CommandGenerator::countOperations(const std::string& s) const { //СЃС‡РёС‚Р°РµС‚ РєРѕР»РёС‡РµСЃС‚РІРѕ РѕРїРµСЂР°С†РёР№ РІ РІС‹СЂР°Р¶РµРЅРёРё, С‡С‚РѕР±С‹ РїРѕРЅСЏС‚СЊ, РєР°РєР°СЏ РѕРїРµСЂР°С†РёСЏ РїРѕСЃР»РµРґРЅСЏСЏ
     int count = 0;
     for (int i = 0; i < static_cast<int>(s.size()); i++) {
         if (isOperation(s[i])) {
@@ -37,11 +37,11 @@ int CommandGenerator::countOperations(const std::string& s) const { //считает ко
     }
     return count;
 }
-void CommandGenerator::checkExpression(const std::string& s) const { //проверка корректности постфиксного выражения
+void CommandGenerator::checkExpression(const std::string& s) const { //РїСЂРѕРІРµСЂРєР° РєРѕСЂСЂРµРєС‚РЅРѕСЃС‚Рё РїРѕСЃС‚С„РёРєСЃРЅРѕРіРѕ РІС‹СЂР°Р¶РµРЅРёСЏ
     if (s.empty()) {
-        throw AppException("Пустое выражение");
+        throw AppException("РџСѓСЃС‚РѕРµ РІС‹СЂР°Р¶РµРЅРёРµ");
     }
-    int balance = 0; //balance показывает, сколько операндов сейчас как будто находится в стеке
+    int balance = 0; //balance РїРѕРєР°Р·С‹РІР°РµС‚, СЃРєРѕР»СЊРєРѕ РѕРїРµСЂР°РЅРґРѕРІ СЃРµР№С‡Р°СЃ РєР°Рє Р±СѓРґС‚Рѕ РЅР°С…РѕРґРёС‚СЃСЏ РІ СЃС‚РµРєРµ
     int operationCount = 0;
     bool hasSymbol = false;
     for (int i = 0; i < static_cast<int>(s.size()); i++) {
@@ -56,29 +56,29 @@ void CommandGenerator::checkExpression(const std::string& s) const { //проверка 
         else if (isOperation(c)) {
             operationCount++;
             if (balance < 2) {
-                std::string text = "Недостаточно операндов для операции ";
+                std::string text = "РќРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ РѕРїРµСЂР°РЅРґРѕРІ РґР»СЏ РѕРїРµСЂР°С†РёРё ";
                 text += c;
                 throw AppException(text);
             }
-            balance--; //для одной операции нужны два операнда; а после операции получается один результат
+            balance--; //РґР»СЏ РѕРґРЅРѕР№ РѕРїРµСЂР°С†РёРё РЅСѓР¶РЅС‹ РґРІР° РѕРїРµСЂР°РЅРґР°; Р° РїРѕСЃР»Рµ РѕРїРµСЂР°С†РёРё РїРѕР»СѓС‡Р°РµС‚СЃСЏ РѕРґРёРЅ СЂРµР·СѓР»СЊС‚Р°С‚
         }
         else {
-            std::string text = "Недопустимый символ: ";
+            std::string text = "РќРµРґРѕРїСѓСЃС‚РёРјС‹Р№ СЃРёРјРІРѕР»: ";
             text += c;
             throw AppException(text);
         }
     }
     if (!hasSymbol) {
-        throw AppException("Пустое выражение");
+        throw AppException("РџСѓСЃС‚РѕРµ РІС‹СЂР°Р¶РµРЅРёРµ");
     }
     if (operationCount == 0) {
-        throw AppException("В выражении нет операций");
+        throw AppException("Р’ РІС‹СЂР°Р¶РµРЅРёРё РЅРµС‚ РѕРїРµСЂР°С†РёР№");
     }
     if (balance != 1) {
-        throw AppException("После разбора выражения остались лишние операнды");
+        throw AppException("РџРѕСЃР»Рµ СЂР°Р·Р±РѕСЂР° РІС‹СЂР°Р¶РµРЅРёСЏ РѕСЃС‚Р°Р»РёСЃСЊ Р»РёС€РЅРёРµ РѕРїРµСЂР°РЅРґС‹");
     }
 }
-std::string CommandGenerator::getCommand(char c) const { //возвращает команду машины для операции
+std::string CommandGenerator::getCommand(char c) const { //РІРѕР·РІСЂР°С‰Р°РµС‚ РєРѕРјР°РЅРґСѓ РјР°С€РёРЅС‹ РґР»СЏ РѕРїРµСЂР°С†РёРё
     if (c == '+') {
         return "AD";
     }
@@ -91,21 +91,21 @@ std::string CommandGenerator::getCommand(char c) const { //возвращает команду ма
     if (c == '/') {
         return "DV";
     }
-    throw AppException("Неизвестная операция");
+    throw AppException("РќРµРёР·РІРµСЃС‚РЅР°СЏ РѕРїРµСЂР°С†РёСЏ");
 }
-std::string CommandGenerator::getTempName() { //создает имя новой временной переменной
-    std::string name = "T" + std::to_string(tempCount); //например: T1, T2, T3
+std::string CommandGenerator::getTempName() { //СЃРѕР·РґР°РµС‚ РёРјСЏ РЅРѕРІРѕР№ РІСЂРµРјРµРЅРЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№
+    std::string name = "T" + std::to_string(tempCount); //РЅР°РїСЂРёРјРµСЂ: T1, T2, T3
     tempCount++;
     return name;
 }
-void CommandGenerator::generate(const std::string& s, std::ostream& out) { //главная функция генерации команд, она идет по выражению слева направо и использует собственный стек
+void CommandGenerator::generate(const std::string& s, std::ostream& out) { //РіР»Р°РІРЅР°СЏ С„СѓРЅРєС†РёСЏ РіРµРЅРµСЂР°С†РёРё РєРѕРјР°РЅРґ, РѕРЅР° РёРґРµС‚ РїРѕ РІС‹СЂР°Р¶РµРЅРёСЋ СЃР»РµРІР° РЅР°РїСЂР°РІРѕ Рё РёСЃРїРѕР»СЊР·СѓРµС‚ СЃРѕР±СЃС‚РІРµРЅРЅС‹Р№ СЃС‚РµРє
     checkExpression(s);
     tempCount = 1;
     StringStack stack;
     int allOperations = countOperations(s);
     int doneOperations = 0;
     int commandNumber = 1;
-    out << "Сгенерированные команды:\n";
+    out << "РЎРіРµРЅРµСЂРёСЂРѕРІР°РЅРЅС‹Рµ РєРѕРјР°РЅРґС‹:\n";
     for (int i = 0; i < static_cast<int>(s.size()); i++) {
         char c = s[i];
         if (c == ' ') {
@@ -116,7 +116,7 @@ void CommandGenerator::generate(const std::string& s, std::ostream& out) { //гла
             data += c;
             stack.push(data);
         }
-        else if (isOperation(c)) { //сначала достаю правый операнд, потом левый, это важно для операций вычитания и деления
+        else if (isOperation(c)) { //СЃРЅР°С‡Р°Р»Р° РґРѕСЃС‚Р°СЋ РїСЂР°РІС‹Р№ РѕРїРµСЂР°РЅРґ, РїРѕС‚РѕРј Р»РµРІС‹Р№, СЌС‚Рѕ РІР°Р¶РЅРѕ РґР»СЏ РѕРїРµСЂР°С†РёР№ РІС‹С‡РёС‚Р°РЅРёСЏ Рё РґРµР»РµРЅРёСЏ
             std::string right = stack.pop();
             std::string left = stack.pop();
             doneOperations++;
@@ -124,9 +124,9 @@ void CommandGenerator::generate(const std::string& s, std::ostream& out) { //гла
             commandNumber++;
             out << commandNumber << ". " << getCommand(c) << " " << right << "\n";
             commandNumber++;
-            if (doneOperations != allOperations) { //Если операция не последняя, результат сохраняется во временную переменную, а если последняя, результат остается в регистре
+            if (doneOperations != allOperations) { //Р•СЃР»Рё РѕРїРµСЂР°С†РёСЏ РЅРµ РїРѕСЃР»РµРґРЅСЏСЏ, СЂРµР·СѓР»СЊС‚Р°С‚ СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ РІРѕ РІСЂРµРјРµРЅРЅСѓСЋ РїРµСЂРµРјРµРЅРЅСѓСЋ, Р° РµСЃР»Рё РїРѕСЃР»РµРґРЅСЏСЏ, СЂРµР·СѓР»СЊС‚Р°С‚ РѕСЃС‚Р°РµС‚СЃСЏ РІ СЂРµРіРёСЃС‚СЂРµ
                 std::string temp;
-                if (isTemp(left)) { //если один из операндов уже временный, можно сохранить результат туда же
+                if (isTemp(left)) { //РµСЃР»Рё РѕРґРёРЅ РёР· РѕРїРµСЂР°РЅРґРѕРІ СѓР¶Рµ РІСЂРµРјРµРЅРЅС‹Р№, РјРѕР¶РЅРѕ СЃРѕС…СЂР°РЅРёС‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚ С‚СѓРґР° Р¶Рµ
                     temp = left;
                 }
                 else if (isTemp(right)) {
@@ -141,5 +141,5 @@ void CommandGenerator::generate(const std::string& s, std::ostream& out) { //гла
             }
         }
     }
-    out << "Результат остается в регистре.\n";
+    out << "Р РµР·СѓР»СЊС‚Р°С‚ РѕСЃС‚Р°РµС‚СЃСЏ РІ СЂРµРіРёСЃС‚СЂРµ.\n";
 }

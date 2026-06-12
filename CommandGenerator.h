@@ -1,23 +1,23 @@
-#pragma once
+п»ї#pragma once
 #ifndef COMMAND_GENERATOR_H
 #define COMMAND_GENERATOR_H
 
 #include <iostream>
 #include <string>
 
-class CommandGenerator { //класс преобразует постфиксное выражение в команды абстрактной вычислительной машины
+class CommandGenerator { //РєР»Р°СЃСЃ РїСЂРµРѕР±СЂР°Р·СѓРµС‚ РїРѕСЃС‚С„РёРєСЃРЅРѕРµ РІС‹СЂР°Р¶РµРЅРёРµ РІ РєРѕРјР°РЅРґС‹ Р°Р±СЃС‚СЂР°РєС‚РЅРѕР№ РІС‹С‡РёСЃР»РёС‚РµР»СЊРЅРѕР№ РјР°С€РёРЅС‹
 private:
-    int tempCount; //номер временной переменной T1, T2 и т.д.
-    bool isLetter(char c) const; //проверка, является ли символ буквой
-    bool isOperation(char c) const; //проверка, является ли символ операцией
-    bool isTemp(const std::string& s) const; //проверка, является ли строка временной переменной Tn
-    int countOperations(const std::string& s) const; //считает количество операций в выражении
-    void checkExpression(const std::string& s) const; //проверка корректности постфиксного выражения
-    std::string getCommand(char c) const; //возвращает команду машины для операции
-    std::string getTempName(); //создает имя новой временной переменной
+    int tempCount; //РЅРѕРјРµСЂ РІСЂРµРјРµРЅРЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№ T1, T2 Рё С‚.Рґ.
+    bool isLetter(char c) const; //РїСЂРѕРІРµСЂРєР°, СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЃРёРјРІРѕР» Р±СѓРєРІРѕР№
+    bool isOperation(char c) const; //РїСЂРѕРІРµСЂРєР°, СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЃРёРјРІРѕР» РѕРїРµСЂР°С†РёРµР№
+    bool isTemp(const std::string& s) const; //РїСЂРѕРІРµСЂРєР°, СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЃС‚СЂРѕРєР° РІСЂРµРјРµРЅРЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№ Tn
+    int countOperations(const std::string& s) const; //СЃС‡РёС‚Р°РµС‚ РєРѕР»РёС‡РµСЃС‚РІРѕ РѕРїРµСЂР°С†РёР№ РІ РІС‹СЂР°Р¶РµРЅРёРё
+    void checkExpression(const std::string& s) const; //РїСЂРѕРІРµСЂРєР° РєРѕСЂСЂРµРєС‚РЅРѕСЃС‚Рё РїРѕСЃС‚С„РёРєСЃРЅРѕРіРѕ РІС‹СЂР°Р¶РµРЅРёСЏ
+    std::string getCommand(char c) const; //РІРѕР·РІСЂР°С‰Р°РµС‚ РєРѕРјР°РЅРґСѓ РјР°С€РёРЅС‹ РґР»СЏ РѕРїРµСЂР°С†РёРё
+    std::string getTempName(); //СЃРѕР·РґР°РµС‚ РёРјСЏ РЅРѕРІРѕР№ РІСЂРµРјРµРЅРЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№
 public:
-    CommandGenerator(); //конструктор задает начальный номер временной переменной
-    void generate(const std::string& s, std::ostream& out); //главная функция класса - генерирует команды для постфиксного выражения
+    CommandGenerator(); //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ Р·Р°РґР°РµС‚ РЅР°С‡Р°Р»СЊРЅС‹Р№ РЅРѕРјРµСЂ РІСЂРµРјРµРЅРЅРѕР№ РїРµСЂРµРјРµРЅРЅРѕР№
+    void generate(const std::string& s, std::ostream& out); //РіР»Р°РІРЅР°СЏ С„СѓРЅРєС†РёСЏ РєР»Р°СЃСЃР° - РіРµРЅРµСЂРёСЂСѓРµС‚ РєРѕРјР°РЅРґС‹ РґР»СЏ РїРѕСЃС‚С„РёРєСЃРЅРѕРіРѕ РІС‹СЂР°Р¶РµРЅРёСЏ
 };
 
 #endif

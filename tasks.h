@@ -1,7 +1,7 @@
-#pragma once
+п»ї#pragma once
 #ifndef TASKS_H
 #define TASKS_H
 
-void task4(); //запуск задачи ИКМ
+void task4(); //Р·Р°РїСѓСЃРє Р·Р°РґР°С‡Рё РРљРњ
 
 #endif

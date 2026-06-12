@@ -1,15 +1,15 @@
-#pragma once
+п»ї#pragma once
 #ifndef APP_EXCEPTION_H
 #define APP_EXCEPTION_H
 
 #include <string>
 
-class AppException { //класс хранит текст ошибки, нужен, чтобы в программе можно было выбрасывать свои исключения
+class AppException { //РєР»Р°СЃСЃ С…СЂР°РЅРёС‚ С‚РµРєСЃС‚ РѕС€РёР±РєРё, РЅСѓР¶РµРЅ, С‡С‚РѕР±С‹ РІ РїСЂРѕРіСЂР°РјРјРµ РјРѕР¶РЅРѕ Р±С‹Р»Рѕ РІС‹Р±СЂР°СЃС‹РІР°С‚СЊ СЃРІРѕРё РёСЃРєР»СЋС‡РµРЅРёСЏ
 private:
-    std::string text; //текст ошибки
+    std::string text; //С‚РµРєСЃС‚ РѕС€РёР±РєРё
 public:
-    AppException(const std::string& text); //конструктор получает текст ошибки и сохраняет его в поле text
-    std::string what() const; //функция возвращает текст ошибки
+    AppException(const std::string& text); //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕР»СѓС‡Р°РµС‚ С‚РµРєСЃС‚ РѕС€РёР±РєРё Рё СЃРѕС…СЂР°РЅСЏРµС‚ РµРіРѕ РІ РїРѕР»Рµ text
+    std::string what() const; //С„СѓРЅРєС†РёСЏ РІРѕР·РІСЂР°С‰Р°РµС‚ С‚РµРєСЃС‚ РѕС€РёР±РєРё
 };
 
 #endif

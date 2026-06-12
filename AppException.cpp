@@ -1,8 +1,8 @@
-#include "AppException.h"
+п»ї#include "AppException.h"
 
-AppException::AppException(const std::string& text) { //конструктор класса сохраняет переданный текст ошибки
+AppException::AppException(const std::string& text) { //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєР»Р°СЃСЃР° СЃРѕС…СЂР°РЅСЏРµС‚ РїРµСЂРµРґР°РЅРЅС‹Р№ С‚РµРєСЃС‚ РѕС€РёР±РєРё
     this->text = text;
 }
-std::string AppException::what() const { //возвращает текст ошибки
+std::string AppException::what() const { //РІРѕР·РІСЂР°С‰Р°РµС‚ С‚РµРєСЃС‚ РѕС€РёР±РєРё
     return text;
 }
